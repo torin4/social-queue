@@ -25,7 +25,7 @@
   "bluesky/joe": {
     "platform": "bluesky",
     "label": "Joseph Suzuki-Parker on Bluesky",
-    "handle": "CHANGE-ME.bsky.social",
+    "handle": "joe-sp.bsky.social",
     "secret": "BLUESKY_JOE_APP_PASSWORD",
     "enabled": false
   },
