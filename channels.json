@@ -15,7 +15,7 @@
     "platform": "instagram",
     "label": "Adv InJapan Instagram",
     "secret": "INSTAGRAM_ADVINJAPAN_TOKEN",
-    "enabled": false
+    "igUserId": "17841457836641933"
   },
   "threads/joe": {
     "platform": "threads",
