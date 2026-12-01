@@ -1,0 +1,19 @@
+{
+  "publishAt": "2026-12-04T08:30:00+09:00",
+  "status": "scheduled",
+  "posts": {
+    "linkedin/joe": {
+      "text": "A journal is the most private thing most people write, and most journaling apps store it where the company can read it.\n\nI built Understory so that I can't. Each entry is encrypted in your browser before it's saved, with a key made from your passphrase. What's stored online can't be read without that key, not by me and not by anyone else.\n\nThat choice has a cost, and I'd rather say it plainly. If you forget your passphrase, a one-time recovery code is the only way back in. I can't reset it for you. I think that's the right trade for a journal.\n\nPremium adds an AI companion, and it follows the same rule. It stays quiet while you write, it only sees what it needs, and only after you agree.\n\nFree to start, in any browser: https://dub.sh/XmBfVix\n\nOne person, building apps from Japan. More at spdigitallabs.app",
+      "media": [
+        {
+          "path": "media/2026-12-04-understory-companion.jpg",
+          "alt": "An Understory journal entry, with the AI companion asking one quiet question underneath."
+        },
+        {
+          "path": "media/2026-12-04-understory-dashboard.jpg",
+          "alt": "The Understory home screen, with quick notes and a list of recent entries."
+        }
+      ]
+    }
+  }
+}
