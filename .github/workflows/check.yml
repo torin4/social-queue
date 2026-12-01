@@ -1,0 +1,33 @@
+# Runs a read-only command with the repository's keys, since the keys are not
+# kept on any laptop:
+#   gh workflow run check.yml -f command=stats
+#   gh workflow run check.yml -f command=whoami
+name: Check
+
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        description: 'stats or whoami'
+        type: choice
+        options: [stats, whoami]
+        default: stats
+      days:
+        description: 'For stats: how many days back'
+        default: '14'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - env:
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+        run: node sq.js ${{ inputs.command }} --days "${{ inputs.days }}"

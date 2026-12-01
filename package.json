@@ -1,0 +1,12 @@
+{
+  "name": "social-queue",
+  "private": true,
+  "type": "module",
+  "description": "Schedules and publishes social posts from JSON files in queue/.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "validate": "node sq.js validate",
+    "publish": "node sq.js publish",
+    "test": "node --test test/*.test.js"
+  }
+}

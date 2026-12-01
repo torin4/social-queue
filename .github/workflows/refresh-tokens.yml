@@ -1,0 +1,29 @@
+# Instagram and Threads keys expire after 60 days unless renewed. This renews
+# them every week and saves the new keys back into the repository secrets.
+#
+# Needs a secret named SECRETS_PAT: a fine-grained GitHub token limited to this
+# repository with "Secrets: read and write" permission.
+name: Refresh tokens
+
+on:
+  schedule:
+    - cron: '0 0 * * 1'   # Mondays 09:00 JST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Renew keys
+        env:
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+          GH_TOKEN: ${{ secrets.SECRETS_PAT }}
+        run: node sq.js refresh-tokens --save

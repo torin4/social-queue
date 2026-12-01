@@ -1,0 +1,53 @@
+# Posts everything in queue/ that is due, then commits the results (post links,
+# errors) back to the repo. A red run means a post failed; GitHub emails you.
+name: Publish
+
+on:
+  schedule:
+    # Every 15 minutes, off the hour on purpose: GitHub delays or drops
+    # scheduled runs at busy times like :00. Runs can still be late; Surf
+    # Window's daily cron has landed hours late.
+    - cron: '7,22,37,52 * * * *'
+  push:
+    branches: [main]
+    paths: ['queue/**', 'media/**']
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only show what would be posted'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check post files
+        run: node sq.js validate || true
+      - name: Publish
+        env:
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then node sq.js publish --dry-run; else node sq.js publish; fi
+      - name: Save results
+        if: always() && inputs.dry_run != true
+        run: |
+          git config user.name "social-queue"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A queue sent
+          git diff --cached --quiet && exit 0
+          git commit -m "Record posting results"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          exit 1

@@ -1,0 +1,21 @@
+{
+  "publishAt": "2026-12-10T19:00:00+09:00",
+  "status": "draft",
+  "posts": {
+    "instagram/hanjo": {
+      "text": "建てる前に、キッチンに立ってみる。\n\nHanjoでは、描いた家の中を目の高さで歩けます。",
+      "media": [
+        "media/example-hanjo.jpg"
+      ]
+    },
+    "bluesky/joe": {
+      "text": "Walk through a house before it is built. Hanjo turns a floor plan into a 3D house you can stand in. https://spdigitallabs.app/hanjo/",
+      "media": [
+        {
+          "path": "media/example-hanjo.jpg",
+          "alt": "A kitchen in Hanjo, seen at eye level."
+        }
+      ]
+    }
+  }
+}

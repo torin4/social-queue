@@ -1,0 +1,36 @@
+{
+  "instagram/surfwindow": {
+    "platform": "instagram",
+    "label": "Surf Window Instagram (@surfwindow)",
+    "secret": "INSTAGRAM_SURFWINDOW_TOKEN"
+  },
+  "instagram/hanjo": {
+    "platform": "instagram",
+    "label": "Hanjo Instagram (@hanjo.app)",
+    "secret": "INSTAGRAM_HANJO_TOKEN"
+  },
+  "instagram/advinjapan": {
+    "platform": "instagram",
+    "label": "Adv InJapan Instagram",
+    "secret": "INSTAGRAM_ADVINJAPAN_TOKEN"
+  },
+  "threads/joe": {
+    "platform": "threads",
+    "label": "Joseph Suzuki-Parker on Threads",
+    "secret": "THREADS_JOE_TOKEN",
+    "enabled": false
+  },
+  "bluesky/joe": {
+    "platform": "bluesky",
+    "label": "Joseph Suzuki-Parker on Bluesky",
+    "handle": "CHANGE-ME.bsky.social",
+    "secret": "BLUESKY_JOE_APP_PASSWORD",
+    "enabled": false
+  },
+  "linkedin/joe": {
+    "platform": "linkedin",
+    "label": "Joseph Suzuki-Parker on LinkedIn",
+    "secret": "LINKEDIN_JOE_TOKEN",
+    "enabled": false
+  }
+}
