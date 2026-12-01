@@ -20,8 +20,7 @@
   "threads/joe": {
     "platform": "threads",
     "label": "Joseph Suzuki-Parker on Threads",
-    "secret": "THREADS_JOE_TOKEN",
-    "enabled": false
+    "secret": "THREADS_JOE_TOKEN"
   },
   "bluesky/joe": {
     "platform": "bluesky",
