@@ -63,12 +63,13 @@ gh workflow run check.yml -f command=whoami
 
 Each account must be a business or creator account (Instagram app > Settings > Account type and tools).
 
-1. At developers.facebook.com, create an app. Choose the use case "Manage messaging and content on Instagram".
-2. Under App roles > Roles, add each Instagram account as an Instagram Tester. Accept the invite in Instagram (Settings > Website permissions > Apps and websites > Tester invites).
-3. In the use case's "API setup with Instagram login", add the permissions `instagram_business_basic` and `instagram_business_content_publish`, then under "Generate access tokens" add each account and generate its token.
-4. Save each token as a repository secret, named as in `channels.json` (for example `INSTAGRAM_HANJO_TOKEN`).
+1. At developers.facebook.com, create an app with the use case "Manage messaging and content on Instagram", connected to the SP Digital Labs business portfolio.
+2. Under the use case's "API setup with Unified login", create a configuration (system user access token).
+3. In Business settings for the portfolio, add the Instagram accounts (Accounts > Instagram accounts), create a system user (Users > System users), assign it the accounts and the app, and generate a token with `instagram_basic` and `instagram_content_publish`. This token never expires and covers every assigned account.
+4. Save it as the repository secret `META_SYSTEM_TOKEN`.
+5. Run `gh workflow run check.yml -f command=ig-accounts` to find each account's `igUserId` and put it in `channels.json`. If it finds nothing, also save the portfolio's ID (the number in the Business settings URL) as `META_BUSINESS_ID` and run it again.
 
-The app can stay in development mode: it only posts to accounts that have accepted the tester invite, so it needs no App Review.
+An Instagram Login token (graph.instagram.com) also works: leave `igUserId` out of the channel and the Refresh tokens workflow renews it.
 
 ### Threads
 

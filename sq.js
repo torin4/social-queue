@@ -7,6 +7,7 @@
 //   node sq.js stats [--days 14]    views and likes for recent posts
 //   node sq.js whoami               check that each channel's key works
 //   node sq.js refresh-tokens [--save]  renew Instagram and Threads keys
+//   node sq.js ig-accounts          find each Instagram account's igUserId
 //
 // Keys come from environment variables named in channels.json, or from
 // SECRETS_JSON (GitHub Actions passes every repository secret that way).
@@ -198,7 +199,8 @@ async function refreshTokens() {
     const token = secret(ch.secret);
     if (!token) { console.log(`${id}: no key set`); continue; }
     try {
-      const r = await p.refresh(token);
+      const r = await p.refresh(token, ch);
+      if (!r) { console.log(`${id}: key does not expire, nothing to do`); continue; }
       const daysLeft = Math.round(r.expiresIn / 86400);
       if (flag('--save')) {
         execFileSync('gh', ['secret', 'set', ch.secret, '--repo', process.env.GITHUB_REPOSITORY || 'torin4/social-queue'], { input: r.token, stdio: ['pipe', 'ignore', 'inherit'] });
@@ -210,9 +212,21 @@ async function refreshTokens() {
   }
 }
 
-const commands = { validate, list, publish, stats, whoami, 'refresh-tokens': refreshTokens };
+// Prints the igUserId for each Instagram account a key can reach. Uses the
+// first Instagram key it finds; set META_BUSINESS_ID to also search the
+// business portfolio's accounts.
+async function igAccounts() {
+  const channels = loadChannels();
+  const ch = Object.values(channels).find((c) => c.platform === 'instagram' && secret(c.secret));
+  if (!ch) { console.log('No Instagram key is set.'); process.exitCode = 1; return; }
+  const list = await platforms.instagram.listAccounts(secret(ch.secret), secret('META_BUSINESS_ID'));
+  if (!list.length) console.log('The key reaches no Instagram accounts. Assign them to the system user in Business settings.');
+  for (const a of list) console.log(a.error ? `error: ${a.error}` : `${a.username}  igUserId ${a.igUserId}  (${a.via})`);
+}
+
+const commands = { 'ig-accounts': igAccounts, validate, list, publish, stats, whoami, 'refresh-tokens': refreshTokens };
 if (!commands[cmd]) {
-  console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 12).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+  console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 13).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
   process.exit(cmd ? 1 : 0);
 }
 await commands[cmd]();

@@ -2,15 +2,16 @@
 # kept on any laptop:
 #   gh workflow run check.yml -f command=stats
 #   gh workflow run check.yml -f command=whoami
+#   gh workflow run check.yml -f command=ig-accounts
 name: Check
 
 on:
   workflow_dispatch:
     inputs:
       command:
-        description: 'stats or whoami'
+        description: 'stats, whoami or ig-accounts'
         type: choice
-        options: [stats, whoami]
+        options: [stats, whoami, ig-accounts]
         default: stats
       days:
         description: 'For stats: how many days back'
