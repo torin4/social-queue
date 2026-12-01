@@ -14,7 +14,8 @@
   "instagram/advinjapan": {
     "platform": "instagram",
     "label": "Adv InJapan Instagram",
-    "secret": "INSTAGRAM_ADVINJAPAN_TOKEN"
+    "secret": "INSTAGRAM_ADVINJAPAN_TOKEN",
+    "enabled": false
   },
   "threads/joe": {
     "platform": "threads",
