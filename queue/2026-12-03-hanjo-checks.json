@@ -1,0 +1,15 @@
+{
+  "publishAt": "2026-12-03T20:30:00+09:00",
+  "status": "scheduled",
+  "posts": {
+    "instagram/hanjo": {
+      "type": "carousel",
+      "text": "描いたそばから、法規をチェック。\n\nHanjoは910mmモジュールで間取りを描くと、面積と法規の数字をその場で計算します。\n・延床面積は㎡と坪で\n・建蔽率と容積率は上限と並べて表示\n・家具がドアの開閉や通行をふさいでいる所も指摘\n\nHanjoは計画のためのツールです。建てる前に建築士・工務店に確認してください。設計は無料、ブラウザで。プロフィールのリンクからどうぞ。\n\nCoverage and floor-area ratios are checked against your limits as you draw.\n\n#建ぺい率 #容積率 #注文住宅 #家づくり #間取り #マイホーム計画 #土地探し #家づくり記録 #ie_nikki",
+      "media": [
+        "media/2026-12-03-hanjo-checks-1.jpg",
+        "media/2026-12-03-hanjo-checks-2.jpg",
+        "media/2026-12-03-hanjo-checks-3.jpg"
+      ]
+    }
+  }
+}
