@@ -27,3 +27,18 @@ jobs:
           SECRETS_JSON: ${{ toJSON(secrets) }}
           GH_TOKEN: ${{ secrets.SECRETS_PAT }}
         run: node sq.js refresh-tokens --save
+      # LinkedIn keys last 60 days and can't be renewed here. Turn the run red
+      # (GitHub emails you) once the key is 50 days old, so there is time to
+      # make a new one in the LinkedIn token generator.
+      - name: Check LinkedIn key age
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.SECRETS_PAT }}
+        run: |
+          set_at=$(gh api "repos/${GITHUB_REPOSITORY}/actions/secrets/LINKEDIN_JOE_TOKEN" -q .updated_at 2>/dev/null) || { echo "No LinkedIn key"; exit 0; }
+          age=$(( ( $(date +%s) - $(date -d "$set_at" +%s) ) / 86400 ))
+          echo "LinkedIn key is $age days old (expires at 60)."
+          if [ "$age" -ge 50 ]; then
+            echo "::error::The LinkedIn key is $age days old and expires at 60. Make a new one at https://www.linkedin.com/developers/tools/oauth/token-generator and run: gh secret set LINKEDIN_JOE_TOKEN -R torin4/social-queue"
+            exit 1
+          fi
