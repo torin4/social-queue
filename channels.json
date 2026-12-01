@@ -32,5 +32,11 @@
     "platform": "linkedin",
     "label": "Joseph Suzuki-Parker on LinkedIn",
     "secret": "LINKEDIN_JOE_TOKEN"
+  },
+  "x/joe": {
+    "platform": "x",
+    "label": "Joseph Suzuki-Parker on X",
+    "secret": "X_JOE_ACCESS_TOKEN",
+    "enabled": false
   }
 }

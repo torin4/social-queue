@@ -47,6 +47,7 @@ function ctxFor(channelId, channels) {
   return {
     channel,
     token: secret(channel.secret),
+    secret,
     mediaUrl: (m) => (base ??= mediaBase()) + m.path.split('/').map(encodeURIComponent).join('/'),
     readMedia: (m) => readFileSync(mediaFile(m)),
     info: (m) => imageInfo(mediaFile(m)),

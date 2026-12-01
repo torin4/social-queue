@@ -34,3 +34,19 @@ test('channel states', () => {
   assert.equal(channelState(p({ publishAt: '2026-12-04T23:50:00Z', status: 'draft' }), 'a', now), 'draft');
   assert.equal(channelState(p({ publishAt: '2026-12-04T23:50:00Z', results: { a: { status: 'posted' } } }), 'a', now), 'posted');
 });
+
+import { oauthHeader, weightedLength } from '../lib/platforms/x.js';
+
+test('X OAuth 1.0a signature matches the documented base string, signed independently', () => {
+  const h = oauthHeader('POST', 'https://api.twitter.com/1.1/statuses/update.json?include_entities=true', {
+    consumerKey: 'xvz1evFS4wEEPTGEFPHBog', consumerSecret: 'kAcSOqF21Fu85e7zjz7ZN2U4ZRhfV3WpwPAoE3Z7kBw',
+    token: '370773112-GmHxMAgYyLbNEtIKZeRNFsMKPR9EyMZeS9weJAEb', tokenSecret: 'LswwdoUaIvS8ltyTt5jkRh4J50vUFVVHtR2YPi5kE',
+  }, { nonce: 'kYjzVBB8Y0ZFabxSWbWovY3uYSQ2pTgmZeNu2VS4cg', timestamp: 1318622958, formParams: { status: 'Hello Ladies + Gentlemen, a signed OAuth request!' } });
+  assert.match(h, /oauth_signature="qYlkpfBfkf8YPDoSUhDVYRp0w%2Bs%3D"/);
+});
+
+test('X weighted length', () => {
+  assert.equal(weightedLength('hello'), 5);
+  assert.equal(weightedLength('日本'), 4);
+  assert.equal(weightedLength('see https://spdigitallabs.app/lift/'), 4 + 23);
+});

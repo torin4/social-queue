@@ -78,6 +78,15 @@ An Instagram Login token (graph.instagram.com) also works: leave `igUserId` out 
 3. Generate a token in the use case settings and exchange it for a 60-day token. Save it as `THREADS_JOE_TOKEN`.
 4. Set `"enabled": true` for `threads/joe` in `channels.json`.
 
+### X
+
+X charges per post (roughly $0.015, and much more when the post contains a link), from credit you add in the developer console.
+
+1. At developer.x.com, sign up and add credit, then create a project and an app.
+2. In the app's User authentication settings, set permissions to "Read and write" (Web App type; callback and website URL can be https://spdigitallabs.app/).
+3. Under Keys and tokens, copy the API Key and Secret, then generate the Access Token and Secret (after step 2, so they can write).
+4. Save them as `X_JOE_API_KEY`, `X_JOE_API_SECRET`, `X_JOE_ACCESS_TOKEN` and `X_JOE_ACCESS_SECRET`, and set `"enabled": true` for `x/joe`.
+
 ### Bluesky
 
 1. In Bluesky, Settings > Privacy and security > App passwords, create one.
