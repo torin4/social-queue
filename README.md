@@ -10,6 +10,13 @@ Schedules and publishes SP Digital Labs social posts. It does the job Postiz did
 
 API keys live only in the repository's GitHub secrets (Settings > Secrets and variables > Actions), never in files.
 
+## Timing
+
+GitHub's own schedule (every 15 minutes) can start hours late, and on a new repo it may not start at all. As a second trigger, a launchd job on Joe's Mac runs `scripts/trigger.sh` every 15 minutes, which asks GitHub to run Publish now. It only fires while the Mac is awake; a post that comes due while it sleeps goes out when it wakes (up to 12 hours late; after that it is marked missed).
+
+- Job: `~/Library/LaunchAgents/app.spdigitallabs.social-queue.plist`, log: `~/Library/Logs/social-queue-trigger.log`
+- Stop it: `launchctl bootout gui/$(id -u)/app.spdigitallabs.social-queue`
+
 ## A post file
 
 `queue/2026-12-04-hanjo-kitchen.json`:
