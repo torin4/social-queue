@@ -2,12 +2,14 @@
   "instagram/surfwindow": {
     "platform": "instagram",
     "label": "Surf Window Instagram (@surfwindow.jp)",
-    "secret": "INSTAGRAM_SURFWINDOW_TOKEN"
+    "secret": "INSTAGRAM_SURFWINDOW_TOKEN",
+    "igUserId": "17841425908012749"
   },
   "instagram/hanjo": {
     "platform": "instagram",
     "label": "Hanjo Instagram (@hanjo.app)",
-    "secret": "INSTAGRAM_HANJO_TOKEN"
+    "secret": "INSTAGRAM_HANJO_TOKEN",
+    "igUserId": "17841424207429238"
   },
   "instagram/advinjapan": {
     "platform": "instagram",

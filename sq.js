@@ -28,7 +28,7 @@ const opt = (name, dflt) => { const i = args.indexOf(name); return i >= 0 ? args
 
 let secretsJson = {};
 try { secretsJson = JSON.parse(process.env.SECRETS_JSON || '{}'); } catch { /* ignore */ }
-const secret = (name) => process.env[name] || secretsJson[name] || '';
+const secret = (name) => (process.env[name] || secretsJson[name] || '').trim();
 
 const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8' }).trim();
 
