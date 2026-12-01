@@ -31,7 +31,6 @@
   "linkedin/joe": {
     "platform": "linkedin",
     "label": "Joseph Suzuki-Parker on LinkedIn",
-    "secret": "LINKEDIN_JOE_TOKEN",
-    "enabled": false
+    "secret": "LINKEDIN_JOE_TOKEN"
   }
 }
