@@ -1,0 +1,37 @@
+{
+  "publishAt": "2026-12-02T08:30:00+09:00",
+  "status": "scheduled",
+  "posts": {
+    "threads/joe": {
+      "text": "Most budgeting apps give you a monthly budget and a dozen categories. You still don't know if you can afford dinner tonight.\n\nDaily Allowance answers one question: how much can I spend today? Tell it your income and bills, and it turns the rest into one daily number. Spend less today and tomorrow's number grows.\n\nFree on iPhone and Android: https://spdigitallabs.app/dailyallowance/",
+      "media": [
+        {
+          "path": "media/2026-12-02-dailyallowance-header.jpg",
+          "alt": "Daily Allowance on four iPhones: today's balance, a spending heatmap, categories and savings."
+        },
+        {
+          "path": "media/2026-12-02-dailyallowance-home.jpg",
+          "alt": "The Daily Allowance home screen showing $96.33 left to spend today."
+        }
+      ]
+    },
+    "bluesky/joe": {
+      "text": "Most budgeting apps give you a monthly budget and a dozen categories. You still don't know if you can afford dinner tonight.\n\nDaily Allowance turns your income and bills into one number: what you can spend today.\n\nFree on iPhone and Android: https://spdigitallabs.app/dailyallowance/",
+      "media": [
+        {
+          "path": "media/2026-12-02-dailyallowance-header.jpg",
+          "alt": "Daily Allowance on four iPhones: today's balance, a spending heatmap, categories and savings."
+        }
+      ]
+    },
+    "x/joe": {
+      "text": "Most budgeting apps give you a monthly budget and a dozen categories. You still don't know if you can afford dinner tonight.\n\nDaily Allowance turns your income and bills into one number: what you can spend today. Free on iPhone and Android.",
+      "media": [
+        {
+          "path": "media/2026-12-02-dailyallowance-header.jpg",
+          "alt": "Daily Allowance on four iPhones: today's balance, a spending heatmap, categories and savings."
+        }
+      ]
+    }
+  }
+}

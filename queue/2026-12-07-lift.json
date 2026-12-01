@@ -1,0 +1,45 @@
+{
+  "publishAt": "2026-12-07T08:30:00+09:00",
+  "status": "scheduled",
+  "posts": {
+    "threads/joe": {
+      "text": "Most gym apps tell you to add weight. Lift tells you why.\n\nBefore each exercise it suggests a weight from what you actually did last time. One tap shows the sessions and the rule behind it. If your last set fell off, it holds the weight instead of pushing you.\n\nWith Lift Pro, AI builds a workout from your goal, time and equipment, and explains every exercise it picks.\n\nFree in your browser, no account needed: https://liftjp.web.app/",
+      "media": [
+        {
+          "path": "media/2026-12-07-lift-why.jpg",
+          "alt": "Lift explaining its suggested weight: the last set fell off, so it holds 47.5 kg and makes finishing that set the goal."
+        },
+        {
+          "path": "media/2026-12-07-lift-ai-draft.jpg",
+          "alt": "An AI-drafted upper-body routine in Lift, with the reason for each exercise."
+        }
+      ]
+    },
+    "bluesky/joe": {
+      "text": "Most gym apps tell you to add weight. Lift tells you why: it suggests your next weight from your own history and shows the rule it used.\n\nWith Lift Pro, AI builds a workout around your goal, time and equipment.\n\nFree, no account needed: https://liftjp.web.app/",
+      "media": [
+        {
+          "path": "media/2026-12-07-lift-why.jpg",
+          "alt": "Lift explaining its suggested weight: the last set fell off, so it holds 47.5 kg and makes finishing that set the goal."
+        },
+        {
+          "path": "media/2026-12-07-lift-ai-draft.jpg",
+          "alt": "An AI-drafted upper-body routine in Lift, with the reason for each exercise."
+        }
+      ]
+    },
+    "x/joe": {
+      "text": "Most gym apps tell you to add weight. Lift tells you why: it suggests your next weight from your own history and shows the rule it used.\n\nWith Lift Pro, AI builds a workout around your goal, time and equipment. Free in your browser, no account needed.",
+      "media": [
+        {
+          "path": "media/2026-12-07-lift-why.jpg",
+          "alt": "Lift explaining its suggested weight: the last set fell off, so it holds 47.5 kg and makes finishing that set the goal."
+        },
+        {
+          "path": "media/2026-12-07-lift-ai-draft.jpg",
+          "alt": "An AI-drafted upper-body routine in Lift, with the reason for each exercise."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "publishAt": "2026-12-04T08:30:00+09:00",
+  "status": "scheduled",
+  "posts": {
+    "threads/joe": {
+      "text": "A journal is the most private thing most people write. Most journaling apps still store it where the company can read it.\n\nUnderstory encrypts each entry in your browser before it's saved, with a key made from your passphrase. Not even I can read it.\n\nIf you want help reflecting, an AI companion waits until you ask, and only sees what you let it see.\n\nFree to start, in any browser: https://understoryjournal.app/",
+      "media": [
+        {
+          "path": "media/2026-12-04-understory-rings.jpg",
+          "alt": "Understory's rings: one ring for every journal entry, drawn like a slice through a tree trunk."
+        },
+        {
+          "path": "media/2026-12-04-understory-companion.jpg",
+          "alt": "An Understory entry, with the AI companion asking one quiet question underneath."
+        }
+      ]
+    },
+    "bluesky/joe": {
+      "text": "A journal is the most private thing most people write. Understory encrypts each entry in your browser before it's saved, so not even I can read it.\n\nAn AI companion helps you reflect, but only when you ask.\n\nFree to start: https://understoryjournal.app/",
+      "media": [
+        {
+          "path": "media/2026-12-04-understory-rings.jpg",
+          "alt": "Understory's rings: one ring for every journal entry, drawn like a slice through a tree trunk."
+        },
+        {
+          "path": "media/2026-12-04-understory-companion.jpg",
+          "alt": "An Understory entry, with the AI companion asking one quiet question underneath."
+        }
+      ]
+    },
+    "x/joe": {
+      "text": "A journal is the most private thing most people write. Understory encrypts each entry in your browser before it's saved, so not even I can read it.\n\nAn AI companion helps you reflect, but only when you ask. Free to start, in any browser.",
+      "media": [
+        {
+          "path": "media/2026-12-04-understory-rings.jpg",
+          "alt": "Understory's rings: one ring for every journal entry, drawn like a slice through a tree trunk."
+        },
+        {
+          "path": "media/2026-12-04-understory-companion.jpg",
+          "alt": "An Understory entry, with the AI companion asking one quiet question underneath."
+        }
+      ]
+    }
+  }
+}
