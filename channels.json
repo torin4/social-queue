@@ -1,21 +1,18 @@
 {
   "instagram/surfwindow": {
     "platform": "instagram",
-    "label": "Surf Window Instagram (@surfwindow)",
-    "secret": "META_SYSTEM_TOKEN",
-    "igUserId": "FILL-IN"
+    "label": "Surf Window Instagram (@surfwindow.jp)",
+    "secret": "INSTAGRAM_SURFWINDOW_TOKEN"
   },
   "instagram/hanjo": {
     "platform": "instagram",
     "label": "Hanjo Instagram (@hanjo.app)",
-    "secret": "META_SYSTEM_TOKEN",
-    "igUserId": "FILL-IN"
+    "secret": "INSTAGRAM_HANJO_TOKEN"
   },
   "instagram/advinjapan": {
     "platform": "instagram",
     "label": "Adv InJapan Instagram",
-    "secret": "META_SYSTEM_TOKEN",
-    "igUserId": "FILL-IN"
+    "secret": "INSTAGRAM_ADVINJAPAN_TOKEN"
   },
   "threads/joe": {
     "platform": "threads",
