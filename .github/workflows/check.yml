@@ -17,6 +17,12 @@ on:
         description: 'For stats: how many days back'
         default: '14'
 
+# One group for every workflow: X keys rotate on use, so two runs must never
+# refresh at the same time.
+concurrency:
+  group: social-queue
+  cancel-in-progress: false
+
 permissions:
   contents: read
 
@@ -31,4 +37,5 @@ jobs:
           node-version: 22
       - env:
           SECRETS_JSON: ${{ toJSON(secrets) }}
+          GH_TOKEN: ${{ secrets.SECRETS_PAT }}
         run: node sq.js ${{ inputs.command }} --days "${{ inputs.days }}"

@@ -18,12 +18,14 @@ on:
         type: boolean
         default: false
 
+# One group for every workflow: X keys rotate on use, so two runs must never
+# refresh at the same time.
+concurrency:
+  group: social-queue
+  cancel-in-progress: false
+
 permissions:
   contents: write
-
-concurrency:
-  group: publish
-  cancel-in-progress: false
 
 jobs:
   publish:
@@ -39,6 +41,7 @@ jobs:
       - name: Publish
         env:
           SECRETS_JSON: ${{ toJSON(secrets) }}
+          GH_TOKEN: ${{ secrets.SECRETS_PAT }}
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then node sq.js publish --dry-run; else node sq.js publish; fi
       - name: Save results

@@ -8,6 +8,7 @@
 //   node sq.js whoami               check that each channel's key works
 //   node sq.js refresh-tokens [--save]  renew Instagram and Threads keys
 //   node sq.js ig-accounts          find each Instagram account's igUserId
+//   node sq.js x-login              sign in to X once and save its keys
 //
 // Keys come from environment variables named in channels.json, or from
 // SECRETS_JSON (GitHub Actions passes every repository secret that way).
@@ -30,6 +31,23 @@ let secretsJson = {};
 try { secretsJson = JSON.parse(process.env.SECRETS_JSON || '{}'); } catch { /* ignore */ }
 const secret = (name) => (process.env[name] || secretsJson[name] || '').trim();
 
+const REPO = process.env.GITHUB_REPOSITORY || 'torin4/social-queue';
+
+// Writes a GitHub secret with the gh CLI (on Actions, GH_TOKEN must allow
+// writing this repository's secrets). Retries, because a token that was just
+// rotated is lost if it is not saved.
+function saveSecret(name, value) {
+  let last;
+  for (let i = 0; i < 3; i++) {
+    try {
+      execFileSync('gh', ['secret', 'set', name, '--repo', REPO], { input: value, stdio: ['pipe', 'ignore', 'pipe'] });
+      secretsJson[name] = value; process.env[name] = value;
+      return;
+    } catch (e) { last = e; }
+  }
+  throw new Error(`could not save the new ${name} to GitHub (${String(last?.stderr || last?.message).trim()}); sign in again with "node sq.js x-login"`);
+}
+
 const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8' }).trim();
 
 // Instagram and Threads fetch images from a public URL. Media is served from
@@ -48,6 +66,7 @@ function ctxFor(channelId, channels) {
     channel,
     token: secret(channel.secret),
     secret,
+    saveSecret,
     mediaUrl: (m) => (base ??= mediaBase()) + m.path.split('/').map(encodeURIComponent).join('/'),
     readMedia: (m) => readFileSync(mediaFile(m)),
     info: (m) => imageInfo(mediaFile(m)),
@@ -196,7 +215,14 @@ async function refreshTokens() {
   const channels = loadChannels();
   for (const [id, ch] of Object.entries(channels)) {
     const p = platforms[ch.platform];
-    if (!p.refresh || ch.enabled === false) continue;
+    if (ch.enabled === false) continue;
+    if (p.keepAlive) {
+      if (!secret(ch.secret)) { console.log(`${id}: not signed in`); continue; }
+      try { await p.keepAlive(ctxFor(id, channels)); console.log(`${id}: refreshed and saved`); }
+      catch (e) { console.log(`${id}: FAILED: ${e.message}`); process.exitCode = 1; }
+      continue;
+    }
+    if (!p.refresh) continue;
     const token = secret(ch.secret);
     if (!token) { console.log(`${id}: no key set`); continue; }
     try {
@@ -225,9 +251,62 @@ async function igAccounts() {
   for (const a of list) console.log(a.error ? `error: ${a.error}` : `${a.username}  igUserId ${a.igUserId}  (${a.via})`);
 }
 
-const commands = { 'ig-accounts': igAccounts, validate, list, publish, stats, whoami, 'refresh-tokens': refreshTokens };
+// Signs in to X once, in a browser, and saves the client ID, client secret
+// and refresh token as GitHub secrets. Run it on a laptop, in a real terminal.
+async function xLogin() {
+  const { createServer } = await import('node:http');
+  const { createHash, randomBytes } = await import('node:crypto');
+  const readline = await import('node:readline');
+  const channels = loadChannels();
+  const id = opt('--channel', 'x/joe');
+  const ch = channels[id];
+  if (ch?.platform !== 'x') { console.log(`${id} is not an X channel in channels.json`); process.exit(1); }
+  const prefix = platforms.x.prefixOf(ch);
+  const ask = (q, hidden) => new Promise((res) => {
+    const rl = readline.createInterface({ input: process.stdin, output: process.stdout, terminal: true });
+    if (hidden) rl._writeToOutput = (s) => { if (s.startsWith(q)) process.stdout.write(q); };
+    rl.question(q, (a) => { rl.close(); if (hidden) process.stdout.write('\n'); res(a.trim()); });
+  });
+  const clientId = await ask('OAuth 2.0 Client ID: ');
+  const clientSecret = await ask('OAuth 2.0 Client Secret (hidden): ', true);
+  const redirect = 'http://127.0.0.1:8723/callback';
+  const verifier = randomBytes(32).toString('base64url');
+  const challenge = createHash('sha256').update(verifier).digest('base64url');
+  const state = randomBytes(16).toString('hex');
+  const url = 'https://x.com/i/oauth2/authorize?' + new URLSearchParams({
+    response_type: 'code', client_id: clientId, redirect_uri: redirect, scope: platforms.x.SCOPES,
+    state, code_challenge: challenge, code_challenge_method: 'S256',
+  });
+  const code = await new Promise((res, rej) => {
+    const srv = createServer((req, resp) => {
+      const u = new URL(req.url, redirect);
+      if (u.pathname !== '/callback') { resp.writeHead(404).end(); return; }
+      const ok = u.searchParams.get('state') === state && u.searchParams.get('code');
+      resp.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' }).end(ok ? 'Signed in. You can close this tab.' : 'Sign-in failed. Check the terminal.');
+      srv.close();
+      ok ? res(u.searchParams.get('code')) : rej(new Error(u.searchParams.get('error_description') || u.searchParams.get('error') || 'state did not match'));
+    }).listen(8723, '127.0.0.1', () => {
+      console.log('\nOpening X in your browser. Sign in as the account to post from and click Authorize.');
+      console.log('If no browser opens, visit:\n' + url + '\n');
+      try { execFileSync('open', [url]); } catch { /* not macOS */ }
+    });
+  });
+  const { request } = await import('./lib/http.js');
+  const { data } = await request('https://api.x.com/2/oauth2/token', {
+    method: 'POST', headers: { Authorization: platforms.x.basicAuth(clientId, clientSecret) },
+    form: { grant_type: 'authorization_code', code, redirect_uri: redirect, code_verifier: verifier, client_id: clientId }, label: 'X sign-in',
+  });
+  if (!data.refresh_token) throw new Error('X returned no refresh token; check that offline.access is allowed for the app');
+  saveSecret(`${prefix}_CLIENT_ID`, clientId);
+  saveSecret(`${prefix}_CLIENT_SECRET`, clientSecret);
+  saveSecret(`${prefix}_REFRESH_TOKEN`, data.refresh_token);
+  const { data: me } = await request('https://api.x.com/2/users/me', { headers: { Authorization: `Bearer ${data.access_token}` }, label: 'X account lookup' });
+  console.log(`Signed in as @${me.data.username}. Saved ${prefix}_CLIENT_ID, _CLIENT_SECRET and _REFRESH_TOKEN to GitHub.`);
+}
+
+const commands = { 'x-login': xLogin, 'ig-accounts': igAccounts, validate, list, publish, stats, whoami, 'refresh-tokens': refreshTokens };
 if (!commands[cmd]) {
-  console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 13).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+  console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 14).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
   process.exit(cmd ? 1 : 0);
 }
 await commands[cmd]();

@@ -80,12 +80,14 @@ An Instagram Login token (graph.instagram.com) also works: leave `igUserId` out 
 
 ### X
 
-X charges per post (roughly $0.015, and much more when the post contains a link), from credit you add in the developer console.
+X charges per post (roughly $0.015, and much more when the post contains a link), from credit you add in the developer console. Apps made from December 2026 on can only use OAuth 2.0.
 
-1. At developer.x.com, sign up and add credit, then create a project and an app.
-2. In the app's User authentication settings, set permissions to "Read and write" (Web App type; callback and website URL can be https://spdigitallabs.app/).
-3. Under Keys and tokens, copy the API Key and Secret, then generate the Access Token and Secret (after step 2, so they can write).
-4. Save them as `X_JOE_API_KEY`, `X_JOE_API_SECRET`, `X_JOE_ACCESS_TOKEN` and `X_JOE_ACCESS_SECRET`, and set `"enabled": true` for `x/joe`.
+1. At developer.x.com, sign up, add credit, and create an app (Pay Per Use).
+2. In the app's User authentication settings: "Read and write", type "Web app, automated app or bot", callback `http://127.0.0.1:8723/callback`, website `https://spdigitallabs.app/`. Save, and keep the OAuth 2.0 Client ID and Client Secret it shows.
+3. On a laptop with `gh` signed in, in a terminal: `node sq.js x-login`. It asks for the client ID and secret, opens X to authorize, and saves `X_JOE_CLIENT_ID`, `X_JOE_CLIENT_SECRET` and `X_JOE_REFRESH_TOKEN` as secrets.
+4. Set `"enabled": true` for `x/joe`.
+
+The refresh token changes every time it is used. Each run saves the new one back to GitHub with `SECRETS_PAT`, and all workflows share one concurrency group so two runs never refresh at once. If X ever says the token is invalid, run `node sq.js x-login` again.
 
 ### Bluesky
 

@@ -10,6 +10,12 @@ on:
     - cron: '0 0 * * 1'   # Mondays 09:00 JST
   workflow_dispatch:
 
+# One group for every workflow: X keys rotate on use, so two runs must never
+# refresh at the same time.
+concurrency:
+  group: social-queue
+  cancel-in-progress: false
+
 permissions:
   contents: read
 

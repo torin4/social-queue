@@ -36,7 +36,7 @@
   "x/joe": {
     "platform": "x",
     "label": "Joseph Suzuki-Parker on X",
-    "secret": "X_JOE_ACCESS_TOKEN",
+    "secret": "X_JOE_REFRESH_TOKEN",
     "enabled": false
   }
 }
