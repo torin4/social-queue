@@ -15,5 +15,13 @@
         }
       ]
     }
+  },
+  "results": {
+    "linkedin/joe": {
+      "status": "retrying",
+      "error": "LinkedIn image upload start failed (426): Requested version 20251101 is not active",
+      "attempts": 1,
+      "at": "2026-12-03T23:30:31.659Z"
+    }
   }
 }
