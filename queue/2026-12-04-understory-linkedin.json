@@ -20,8 +20,8 @@
     "linkedin/joe": {
       "status": "retrying",
       "error": "LinkedIn image upload start failed (426): Requested version 20251101 is not active",
-      "attempts": 1,
-      "at": "2026-12-03T23:30:31.659Z"
+      "attempts": 2,
+      "at": "2026-12-03T23:45:34.848Z"
     }
   }
 }
