@@ -18,10 +18,10 @@
   },
   "results": {
     "linkedin/joe": {
-      "status": "retrying",
+      "status": "failed",
       "error": "LinkedIn image upload start failed (426): Requested version 20251101 is not active",
-      "attempts": 2,
-      "at": "2026-12-03T23:45:34.848Z"
+      "attempts": 3,
+      "at": "2026-12-04T00:00:37.895Z"
     }
   }
 }
