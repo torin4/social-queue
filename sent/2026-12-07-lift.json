@@ -41,5 +41,25 @@
         }
       ]
     }
+  },
+  "results": {
+    "threads/joe": {
+      "status": "posted",
+      "id": "18056779328600691",
+      "url": "https://www.threads.com/@torinsp2582/post/DgoDAefj1_s",
+      "at": "2026-12-06T23:35:22.201Z"
+    },
+    "bluesky/joe": {
+      "status": "posted",
+      "id": "at://did:plc:hkuzms5fvkdxkjcmijlhay2a/app.bsky.feed.post/3n3zyc5ss7r2r",
+      "url": "https://bsky.app/profile/joe.spdigitallabs.app/post/3n3zyc5ss7r2r",
+      "at": "2026-12-06T23:35:25.341Z"
+    },
+    "x/joe": {
+      "status": "posted",
+      "id": "2129721415788310736",
+      "url": "https://x.com/i/status/2129721415788310736",
+      "at": "2026-12-06T23:35:28.742Z"
+    }
   }
 }
