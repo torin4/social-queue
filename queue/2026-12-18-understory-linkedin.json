@@ -1,5 +1,5 @@
 {
-  "publishAt": "2026-12-04T08:30:00+09:00",
+  "publishAt": "2026-12-18T08:30:00+09:00",
   "status": "scheduled",
   "posts": {
     "linkedin/joe": {
@@ -14,14 +14,6 @@
           "alt": "The Understory home screen, with quick notes and a list of recent entries."
         }
       ]
-    }
-  },
-  "results": {
-    "linkedin/joe": {
-      "status": "failed",
-      "error": "LinkedIn image upload start failed (426): Requested version 20251101 is not active",
-      "attempts": 3,
-      "at": "2026-12-04T00:00:37.895Z"
     }
   }
 }
