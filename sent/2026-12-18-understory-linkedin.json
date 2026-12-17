@@ -15,5 +15,13 @@
         }
       ]
     }
+  },
+  "results": {
+    "linkedin/joe": {
+      "status": "posted",
+      "id": "urn:li:ugcPost:7539472152010428416",
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539472152010428416/",
+      "at": "2026-12-17T23:30:38.073Z"
+    }
   }
 }
