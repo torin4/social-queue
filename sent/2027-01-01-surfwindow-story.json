@@ -1,0 +1,21 @@
+{
+  "publishAt": "2027-01-01T00:57:02.329Z",
+  "status": "scheduled",
+  "posts": {
+    "instagram/surfwindow": {
+      "type": "story",
+      "media": [
+        "media/surfwindow-story-2027-01-01.jpg"
+      ]
+    }
+  },
+  "results": {
+    "instagram/surfwindow": {
+      "status": "posted",
+      "id": "18164110048519351",
+      "url": "https://www.instagram.com/stories/surfwindow.jp/4064658180759422934",
+      "type": "story",
+      "at": "2027-01-01T00:57:26.443Z"
+    }
+  }
+}
